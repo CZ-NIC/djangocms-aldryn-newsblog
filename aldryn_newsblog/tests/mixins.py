@@ -17,7 +17,7 @@ from cms import api
 from cms.apphook_pool import apphook_pool
 from cms.appresolver import clear_app_resolvers
 from cms.exceptions import AppAlreadyRegistered
-from cms.models import PageContent
+from cms.models import PageContent, PageUrl
 from cms.test_utils.testcases import CMSTestCase, TransactionCMSTestCase
 from cms.toolbar.toolbar import CMSToolbar
 from cms.utils.conf import get_cms_setting
@@ -202,6 +202,8 @@ class NewsBlogTestsMixin:
             self.language,
             created_by=self.user
         )
+        if not self.root_page.urls.exists():
+            PageUrl.objects.create(page=self.root_page, language=self.language, slug="root-page")
         try:
             # Django-cms 3.5 doesn't set is_home when create_page is called
             self.root_page.set_as_homepage()
@@ -219,9 +221,13 @@ class NewsBlogTestsMixin:
             apphook='NewsBlogApp',
             apphook_namespace=self.app_config.namespace,
             created_by=self.user)
+        if not self.page.urls.exists():
+            PageUrl.objects.create(page=self.page, language=self.language, slug="page")
         self.plugin_page = api.create_page(
             title="plugin_page", template=self.template, language=self.language,
             parent=self.root_page, created_by=self.user)
+        if not self.plugin_page.urls.exists():
+            PageUrl.objects.create(page=self.plugin_page, language=self.language, slug="plugin_page")
 
         self.placeholder = self.page.get_admin_content(self.language).get_placeholders().first()
 
