@@ -69,7 +69,7 @@ class NewsBlogRelatedPluginForm(forms.ModelForm):
 class SelectCategoriesForm(AutoAppConfigFormMixin, forms.ModelForm):
     class Meta:
         model = models.SelectCategories
-        fields = ['app_config', 'label', 'first_option_text']
+        fields = ['app_config', 'label', 'first_option_text', 'cache_duration']
 
 
 class SelectYearForm(AutoAppConfigFormMixin, forms.ModelForm):

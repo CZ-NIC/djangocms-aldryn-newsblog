@@ -124,12 +124,11 @@ class NewsBlogAuthorsPlugin(NewsBlogPlugin):
 
 
 @plugin_pool.register_plugin
-class NewsBlogCategoriesPlugin(NewsBlogPlugin):
+class NewsBlogCategoriesPlugin(AdjustableCacheMixin, NewsBlogPlugin):
     render_template = 'aldryn_newsblog/plugins/categories.html'
     name = _('Categories')
     model = models.NewsBlogCategoriesPlugin
     form = forms.NewsBlogCategoriesPluginForm
-    cache = False
 
     def render(self, context, instance, placeholder):
         context = super().render(context, instance, placeholder)
@@ -143,7 +142,7 @@ class NewsBlogCategoriesPlugin(NewsBlogPlugin):
 
 
 @plugin_pool.register_plugin
-class NewsBlogFeaturedArticlesPlugin(NewsBlogPlugin):
+class NewsBlogFeaturedArticlesPlugin(AdjustableCacheMixin, NewsBlogPlugin):
     render_template = 'aldryn_newsblog/plugins/featured_articles.html'
     name = _('Featured Articles')
     model = models.NewsBlogFeaturedArticlesPlugin

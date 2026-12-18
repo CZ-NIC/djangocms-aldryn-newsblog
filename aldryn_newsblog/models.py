@@ -391,7 +391,7 @@ class NewsBlogAuthorsPlugin(PluginEditModeMixin, NewsBlogCMSPlugin):
         return gettext('%s authors') % (self.app_config.get_app_title(), )
 
 
-class NewsBlogCategoriesPlugin(PluginEditModeMixin, NewsBlogCMSPlugin):
+class NewsBlogCategoriesPlugin(PluginEditModeMixin, AdjustableCacheModelMixin, NewsBlogCMSPlugin):
     def __str__(self):
         return gettext('%s categories') % (self.app_config.get_app_title(), )
 
@@ -438,7 +438,7 @@ class SelectCategories(NewsBlogCategoriesPlugin):
     first_option_text = models.CharField(_("Text of the first empty item"), max_length=255, blank=True, null=True)
 
 
-class NewsBlogFeaturedArticlesPlugin(PluginEditModeMixin, NewsBlogCMSPlugin):
+class NewsBlogFeaturedArticlesPlugin(PluginEditModeMixin, AdjustableCacheModelMixin, NewsBlogCMSPlugin):
     article_count = models.PositiveIntegerField(
         default=1,
         validators=[django.core.validators.MinValueValidator(1)],
