@@ -4,6 +4,12 @@ Changelog
 Unreleased
 ==========
 
+4.4.3 (2026-12-18)
+==================
+
+* Fix NewsBlogLatestArticlesPlugin - do not show oneself in detail.
+* Add AdjustableCacheModelMixin into NewsBlogCategoriesPlugin and NewsBlogFeaturedArticlesPlugin.
+
 4.4.2 (2026-10-05)
 ==================
 

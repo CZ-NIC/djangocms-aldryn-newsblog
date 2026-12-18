@@ -498,13 +498,13 @@ class NewsBlogLatestArticlesPlugin(PluginEditModeMixin,
         help_text=_("Select only the current language version.")
     )
 
-    def get_articles(self, request):
+    def get_articles(self, request, article = None):
         """
         Returns a queryset of the latest N articles. N is the plugin setting:
         latest_articles.
         """
         queryset = Article.objects
-        featured_qs = Article.objects.all().filter(is_featured=True)
+        featured_qs = Article.objects.filter(is_featured=True)
         if not self.get_edit_mode(request):
             queryset = queryset.published()
             featured_qs = featured_qs.published()
@@ -521,6 +521,8 @@ class NewsBlogLatestArticlesPlugin(PluginEditModeMixin,
         exclude_featured = featured_qs.values_list(
             'pk', flat=True)[:self.exclude_featured]
         queryset = queryset.exclude(pk__in=list(exclude_featured))
+        if isinstance(article, Article):
+            queryset = queryset.exclude(pk=article.pk)
         return queryset[:self.latest_articles]
 
     def __str__(self):

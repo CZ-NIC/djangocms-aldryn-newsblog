@@ -156,27 +156,8 @@ class NewsBlogFeaturedArticlesPlugin(AdjustableCacheMixin, NewsBlogPlugin):
         return context
 
 
-@plugin_pool.register_plugin
-class NewsBlogLatestArticlesPlugin(AdjustableCacheMixin, NewsBlogPlugin):
-    render_template = 'aldryn_newsblog/plugins/latest_articles.html'
-    name = _('Latest Articles')
-    model = models.NewsBlogLatestArticlesPlugin
-    form = forms.NewsBlogLatestArticlesPluginForm
-
-    def render(self, context, instance, placeholder):
-        context = super().render(context, instance, placeholder)
-        request = context.get('request')
-        context['instance'] = instance
-        context['article_list'] = instance.get_articles(request)
-        return context
-
-
-@plugin_pool.register_plugin
-class NewsBlogRelatedPlugin(AdjustableCacheMixin, NewsBlogPlugin):
-    render_template = 'aldryn_newsblog/plugins/related_articles.html'
-    name = _('Related Articles')
-    model = models.NewsBlogRelatedPlugin
-    form = forms.NewsBlogRelatedPluginForm
+class GetArticleMixin:
+    """Get Article mixin."""
 
     def get_article(self, request):
         if request and request.resolver_match:
@@ -188,6 +169,29 @@ class NewsBlogRelatedPlugin(AdjustableCacheMixin, NewsBlogPlugin):
                 if article.count() == 1:
                     return article[0]
         return None
+
+
+@plugin_pool.register_plugin
+class NewsBlogLatestArticlesPlugin(GetArticleMixin, AdjustableCacheMixin, NewsBlogPlugin):
+    render_template = 'aldryn_newsblog/plugins/latest_articles.html'
+    name = _('Latest Articles')
+    model = models.NewsBlogLatestArticlesPlugin
+    form = forms.NewsBlogLatestArticlesPluginForm
+
+    def render(self, context, instance, placeholder):
+        context = super().render(context, instance, placeholder)
+        request = context.get('request')
+        context['instance'] = instance
+        context['article_list'] = instance.get_articles(request, self.get_article(request))
+        return context
+
+
+@plugin_pool.register_plugin
+class NewsBlogRelatedPlugin(GetArticleMixin, AdjustableCacheMixin, NewsBlogPlugin):
+    render_template = 'aldryn_newsblog/plugins/related_articles.html'
+    name = _('Related Articles')
+    model = models.NewsBlogRelatedPlugin
+    form = forms.NewsBlogRelatedPluginForm
 
     def render(self, context, instance, placeholder):
         context = super().render(context, instance, placeholder)
