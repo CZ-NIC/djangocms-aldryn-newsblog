@@ -8,6 +8,7 @@ from django.contrib.auth import get_user_model
 from django.contrib.auth.models import AnonymousUser, Permission, User
 from django.contrib.contenttypes.models import ContentType
 from django.core.cache import cache
+from django.db import transaction
 from django.test import RequestFactory
 from django.urls import clear_url_caches
 from django.utils.timezone import now
@@ -27,6 +28,7 @@ from aldryn_people.models import Person
 from djangocms_alias.models import Alias as AliasModel
 from djangocms_alias.models import AliasContent
 from djangocms_alias.models import Category as AliasCategory
+from djangocms_versioning.constants import DRAFT
 from parler.utils.context import switch_language
 
 from aldryn_newsblog.cms_apps import NewsBlogApp
@@ -204,11 +206,12 @@ class NewsBlogTestsMixin:
         )
         if not self.root_page.urls.exists():
             PageUrl.objects.create(page=self.root_page, language=self.language, slug="root-page")
-        try:
-            # Django-cms 3.5 doesn't set is_home when create_page is called
-            self.root_page.set_as_homepage()
-        except AttributeError:
-            pass
+        with transaction.atomic():
+            try:
+                # Django-cms 3.5 doesn't set is_home when create_page is called
+                self.root_page.set_as_homepage()
+            except AttributeError:
+                pass
 
         self.app_config = NewsBlogConfig.objects.language(self.language).create(
             app_title='news_blog',
@@ -233,15 +236,20 @@ class NewsBlogTestsMixin:
 
         self.setup_categories()
 
-        for page in self.root_page, self.page:
+        for page in (self.root_page, self.page, self.plugin_page):
             for language, _ in settings.LANGUAGES[1:]:
                 api.create_page_content(language, page.get_slug(self.language), page, created_by=self.user)
 
+        for page in (self.root_page, self.page, self.plugin_page):
+            for language, _ in settings.LANGUAGES:
+                self.publish_page(page, language, self.user)
+
     def publish_page(self, page, language, user):
-        """Publish page content."""
+        """Publish page content (no-op if it's already published)."""
         content = PageContent.admin_manager.get(page=page, language=language)
         version = content.versions.last()
-        version.publish(user)
+        if version.state == DRAFT:
+            version.publish(user)
 
     def create_alias_content(self, static_code, language, category_name="test category", alias_name="test alias"):
         category = AliasCategory.objects.create(name=category_name)
