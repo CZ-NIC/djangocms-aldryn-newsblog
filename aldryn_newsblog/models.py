@@ -293,6 +293,7 @@ class AdjustableCacheModelMixin(models.Model):
     cache_duration = models.PositiveSmallIntegerField(
         default=0,  # not the most sensible, but consistent with older versions
         blank=False,
+        verbose_name=_("Cache duration"),
         help_text=_(
             "The maximum duration (in seconds) that this plugin's content "
             "should be cached.")

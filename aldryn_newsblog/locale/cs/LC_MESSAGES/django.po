@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Aldryn News & Blog\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-30 12:29+0200\n"
+"POT-Creation-Date: 2026-12-18 12:56+0100\n"
 "PO-Revision-Date: 2019-02-20 17:45+0000\n"
 "Last-Translator: evildmp <daniele@vurt.org>\n"
 "Language-Team: Czech (http://www.transifex.com/divio/aldryn-newsblog/"
@@ -93,6 +93,9 @@ msgstr "Automaticky vytvořit autory z přihlášených uživatelů?"
 msgid "Back to Overview"
 msgstr "Návrat na přehled"
 
+msgid "Cache duration"
+msgstr "Doba trvání mezipaměti"
+
 msgid "Categories"
 msgstr "Kategorie"
 
@@ -102,6 +105,9 @@ msgid ""
 msgstr ""
 "Vyberte styl adres URL, který chcete použít, z příkladů. (Poznámka: všechny "
 "typy jsou relativní vzhledem k apphooku.)"
+
+msgid "Config"
+msgstr "Konfig"
 
 msgid "Configure addon"
 msgstr "Konfigurovat addon"

@@ -7,6 +7,7 @@ Unreleased
 4.4.3 (2026-12-18)
 ==================
 
+* Add verbose_name for field AdjustableCacheModelMixin.cache_duration.
 * Fix NewsBlogLatestArticlesPlugin - do not show oneself in detail.
 * Add AdjustableCacheModelMixin into NewsBlogCategoriesPlugin and NewsBlogFeaturedArticlesPlugin.
 
